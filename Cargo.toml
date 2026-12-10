@@ -1,0 +1,19 @@
+[package]
+name = "rsut"
+version = "0.1.0"
+edition = "2021"
+description = "Rust build cache cleaner, GitHub builder and app manager"
+license = "MIT"
+
+[lib]
+name = "rsut"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rsut"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
