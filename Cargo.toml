@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 description = "Rust build cache cleaner, GitHub builder and app manager"
 license = "MIT"
+repository = "https://github.com/appipinopi/rsut"
+readme = "README.md"
+keywords = ["cargo", "cache", "cleanup", "github", "cli"]
+categories = ["command-line-utilities", "development-tools"]
 
 [lib]
 name = "rsut"
