@@ -36,6 +36,32 @@ cargo build --release
 
 `build` / `update` でリリースまで行う場合のみ [GitHub CLI](https://cli.github.com/) と `git` が必要です。
 
+## GUI
+
+引数なしで起動するとデスクトップウィンドウが開きます（`rsut gui` でも可）。
+
+```sh
+rsut
+```
+
+| タブ | できること |
+| --- | --- |
+| Clean | フォルダを指定して `target` をスキャン・削除（残す件数も指定） |
+| Rust cache | サイズ上限・日数を指定してキャッシュを整理 |
+| Build | GitHub URL を貼って clone → スキャン → ビルド → リリース → 配置 |
+| Updater | 監視するリポジトリの追加・削除、今すぐ更新確認 |
+| Apps | インストール先の一覧、選択したものを削除 |
+| Settings | 上限サイズ・日数・通知・危険コードの扱いを変更 |
+
+処理はすべてバックグラウンドで動くので、重いビルド中でも画面は固まりません。
+実行内容は下部の出力欄に流れます。
+
+GUI を含めずにビルドしたい場合:
+
+```sh
+cargo build --release --no-default-features
+```
+
 ## 使い方
 
 ### 過去ビルドの整理

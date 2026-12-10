@@ -1,6 +1,6 @@
 [package]
 name = "rsut"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Rust build cache cleaner, GitHub builder and app manager"
 license = "MIT"
@@ -16,6 +16,13 @@ path = "src/lib.rs"
 [[bin]]
 name = "rsut"
 path = "src/main.rs"
+
+[features]
+default = ["gui"]
+gui = ["dep:eframe"]
+
+[dependencies]
+eframe = { version = "0.32", default-features = false, features = ["glow", "default_fonts", "x11"], optional = true }
 
 [profile.release]
 lto = true

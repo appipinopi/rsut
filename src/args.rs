@@ -17,6 +17,7 @@ pub fn run() {
     }
     match args[1].as_str() {
         "help" | "--help" | "-h" => print_help(),
+        "gui" => cmd_gui(),
         "clean" => cmd_clean(&args[2..]),
         "cache" => cmd_cache(&args[2..]),
         "build" => cmd_build(&args[2..]),
@@ -36,7 +37,10 @@ pub fn run() {
 fn print_help() {
     println!("rsut - Rust storage cleanup, GitHub builder and app manager");
     println!();
+    println!("Usage: rsut [command]   (run without arguments to open the window)");
+    println!();
     println!("Commands:");
+    println!("  gui                           Open the desktop window");
     println!("  clean <path> [--keep N]        Clean Rust target dirs in a project tree");
     println!("  cache [--max 10G] [--days 14]  Clean Rust caches exceeding limits");
     println!("  build <github-url> [--out DIR]  Clone, build, release, install");
@@ -46,6 +50,13 @@ fn print_help() {
     println!("  config [key value]             Show or set configuration");
     println!("  scan <path>                   Scan repo for risky code");
     println!("  notify-test                   Send a test notification");
+}
+
+fn cmd_gui() {
+    #[cfg(feature = "gui")]
+    crate::gui::run();
+    #[cfg(not(feature = "gui"))]
+    eprintln!("this build was compiled without the gui feature");
 }
 
 fn cmd_clean(args: &[String]) {
