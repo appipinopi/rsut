@@ -17,6 +17,16 @@ Rust のビルドキャッシュ整理、GitHub 自動ビルド、アプリ管�
 
 ## セットアップ
 
+ビルド済みバイナリは [Releases](https://github.com/appipinopi/rsut/releases) から取得できます。
+
+| OS | ファイル |
+| --- | --- |
+| Windows | `rsut-windows-x86_64.exe` |
+| macOS | `rsut-macos-arm64` / `rsut-macos-x86_64` |
+| Linux | `rsut-linux-x86_64` / `rsut-linux-aarch64` |
+
+自分でビルドする場合:
+
 ```sh
 git clone https://github.com/appipinopi/rsut.git
 cd rsut
